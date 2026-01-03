@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Catering by Lakhan Singh</title>
+    <meta name="description" content="Premium luxury catering services owned by Lakhan Singh and managed by Harsh Kumar. Specializing in high-end events, weddings, corporate functions, and exclusive gatherings with exquisite cuisine and impeccable service.">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: #1e1e1e;
+            color: #fff;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 30px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #c9a86a;
+        }
+        section {
+            padding: 100px 0;
+        }
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://cdn.prod.website-files.com/63d06722a6f6c82db2e3292f/64e7595d6748929f236bf709_buffet%20styles.jpeg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 80px;
+        }
+        #home .overlay {
+            background: rgba(0,0,0,0.3);
+            padding: 50px;
+            border-radius: 10px;
+        }
+        #home h2 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        #home p {
+            font-size: 24px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        .btn {
+            background-color: #c9a86a;
+            color: #1e1e1e;
+            padding: 18px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #b89a5a;
+        }
+        h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #1e1e1e;
+        }
+        #about, #services, #projects {
+            background-color: #fff;
+        }
+        #about p, #contact p {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .services-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        .service-item, .project-item {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        .service-item:hover, .project-item:hover {
+            transform: translateY(-10px);
+        }
+        .service-item img, .project-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .service-item div, .project-item div {
+            padding: 30px;
+        }
+        .service-item h3, .project-item h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .service-item p, .project-item p {
+            font-size: 16px;
+            color: #555;
+        }
+        #testimonials {
+            background-color: #f0f0f0;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-style: italic;
+        }
+        .testimonial-item p {
+            margin-bottom: 15px;
+        }
+        .testimonial-item cite {
+            font-weight: bold;
+            font-style: normal;
+        }
+        #contact {
+            background-color: #1e1e1e;
+            color: #fff;
+        }
+        #contact form {
+            max-width: 800px;
+            margin: 50px auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        #contact form input, #contact form textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+        }
+        #contact form textarea {
+            grid-column: span 2;
+            height: 200px;
+        }
+        #contact form button {
+            grid-column: span 2;
+            justify-self: center;
+        }
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            #home h2 { font-size: 36px; }
+            #home p { font-size: 18px; }
+            #contact form { grid-template-columns: 1fr; }
+            nav ul { flex-direction: column; }
+            nav ul li { margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Luxury Catering by Lakhan Singh</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="overlay">
+            <h2>Timeless Luxury Catering for Unforgettable Events</h2>
+            <p>Owned by visionary Lakhan Singh and masterfully operated by Harsh Kumar, we deliver world-class culinary experiences that redefine elegance. From opulent weddings to elite corporate galas, our bespoke services ensure every moment is perfection. Discover our artistry – and you'll find yourself compelled to book an experience that will leave your guests in awe.</p>
+            <a href="#contact" class="btn">Inquire Now</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Our Legacy of Excellence</h2>
+            <p>Luxury Catering by Lakhan Singh is a premier catering company owned by Lakhan Singh, with daily operations expertly managed by Harsh Kumar. With over a decade of experience in high-profile events across India and internationally, we specialize in creating bespoke culinary journeys that exceed expectations.</p>
+            <p>We source the finest global ingredients, collaborate with award-winning chefs, and design menus that fuse international flavors with sophisticated presentation. Our team handles every detail – from custom decor to seamless execution – ensuring flawless events that become legendary.</p>
+            <p>Clients choose us because our passion for perfection is evident in every dish and setup. Once you experience our level of luxury, you'll understand why discerning hosts trust us for their most important occasions.</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Our Premium Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <img src="https://mindyscateringdc.com/wp-content/uploads/2025/10/Office-Holiday-Party-Catering-Fresh-Ideas-Beyond-the-Typical-Buffet.jpg" alt="Elegant Gourmet Buffet Setup">
+                    <div>
+                        <h3>Gourmet Buffets & Live Stations</h3>
+                        <p>Lavish spreads featuring multi-cuisine selections, live cooking stations, and artistic food displays. Perfect for grand receptions where variety and visual appeal create an irresistible feast.</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <img src="https://smartyhadaparty.com/cdn/shop/articles/an-elegant-wedding-table-setting-with-white-with_1_96197df1-ae48-4bfd-ac81-aa871ad28737.jpg?v=1748027438" alt="Luxury Fine Dining Table Setting">
+                    <div>
+                        <h3>Plated Fine Dining Experiences</h3>
+                        <p>Multi-course gourmet meals served with precision timing and elegant plating. Ideal for intimate VIP dinners or sophisticated corporate events demanding the highest standards.</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <img src="https://hayleyelizabethcakedesign.com/wp-content/uploads/sites/31390/2019/05/LRM_EXPORT_141384558224027_20190518_083046119.jpeg" alt="Exquisite Luxury Desserts Display">
+                    <div>
+                        <h3>Artisanal Desserts & Beverage Bars</h3>
+                        <p>Custom dessert tables with handcrafted pastries, chocolate fountains, and premium cocktail/mocktail bars. The perfect finale that leaves guests craving more.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Signature Projects & Events</h2>
+            <p>We have proudly catered multiple large-scale projects worldwide, including destination weddings, international conferences, celebrity parties, and luxury brand launches.</p>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <img src="https://images.squarespace-cdn.com/content/v1/5c48d76a9d5abb57bd0f419b/1663351574785-FIP75OHR2Z2JLGZCN97G/Belli-Fiori-Four-Seasons-Spring-Wedding-48.jpg" alt="Luxury Wedding Reception Setup">
+                    <div>
+                        <h3>Grand Destination Wedding – Goa</h3>
+                        <p>Served 800 guests with themed buffets, custom decor, and midnight dessert stations. A multi-day extravaganza that set new standards in luxury wedding catering.</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <img src="https://cdn.prod.website-files.com/63d06722a6f6c82db2e3292f/64ec54b64744a15690a50282_AdobeStock_271963483.jpeg" alt="Grand Corporate Banquet Hall">
+                    <div>
+                        <h3>International Corporate Summit – Delhi</h3>
+                        <p>Catered for 500 global executives with fusion cuisine and elegant plated service. Received outstanding feedback and repeat bookings.</p>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <img src="https://www.brides.com/thmb/YWYY-QyFd8pxzrXal4dH9VDrI3Q=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/wedding-centerpiece-ideas-erich-mcvey-twitter-0724-1b5bd7e055894a66bec0164586fc8f50.jpg" alt="Elegant Banquet Table Setup">
+                    <div>
+                        <h3>Elite Celebrity Gala – Mumbai</h3>
+                        <p>Exclusive event with molecular gastronomy elements and bespoke cocktails. Guests described it as the most memorable dining experience of the year.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-item">
+                    <p>"The food and presentation were beyond exceptional. Every guest raved about the flavors – we've already booked them for our next event!"</p>
+                    <cite>– Mr. Rajesh Mehta, Corporate Client</cite>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Lakhan Singh's team turned our dream wedding into reality. The attention to detail was impeccable. Highly recommended!"</p>
+                    <cite>– Priya & Arjun, Wedding Couple</cite>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Professional, creative, and flawless execution. The dessert bar was the highlight of our gala."</p>
+                    <cite>– Event Organizer, Luxury Brand Launch</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p>We'd love to discuss how we can make your next event extraordinary. Contact us today for a personalized consultation – you'll be glad you did.</p>
+            <p><strong>Phone:</strong> 8373982252 | 892087858<br>
+            <strong>Email:</strong> info@luxurycateringlakhan.com<br>
+            <strong>Address:</strong> New Delhi, India (Available for events worldwide)</p>
+            
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="tel" placeholder="Your Phone" required>
+                <input type="text" placeholder="Event Date & Type">
+                <textarea placeholder="Tell us about your event and requirements" required></textarea>
+                <button type="submit" class="btn">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Luxury Catering by Lakhan Singh. All Rights Reserved. | Owned by Lakhan Singh | Operated by Harsh Kumar</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submission alert
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your inquiry has been sent. We will contact you shortly.');
+        });
+    </script>
+</body>
+</html>
